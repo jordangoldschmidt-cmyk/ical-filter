@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom iCals</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="overlay">
+    <div class="card" id="formCard">
+      <h1>Custom iCals</h1>
+      <p class="subtitle">Please fill the info required</p>
+
+      <form id="icalForm" autocomplete="off">
+        <div class="field">
+          <label>URL <span class="required">*</span></label>
+          <input type="url" id="icalUrl" placeholder="https://example.com/calendar/ical/..." required />
+        </div>
+
+        <div class="field">
+          <label>Name</label>
+          <input type="text" id="calName" placeholder="My Calendar" />
+        </div>
+
+        <div class="field">
+          <label>Description</label>
+          <textarea id="calDescription" placeholder="Description" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Ignore phrases in Summary field <span class="info-icon" title="Events with these phrases in the summary/title will be filtered out. Comma-separated.">ⓘ</span></label>
+          <input type="text" id="ignoreSummary" placeholder="Not available, Blocked" />
+        </div>
+
+        <div class="field">
+          <label>Ignore phrases in Description field <span class="info-icon" title="Events with these phrases in the description will be filtered out. Comma-separated.">ⓘ</span></label>
+          <input type="text" id="ignoreDescription" placeholder="Not available, Blocked" />
+        </div>
+
+        <div class="field-row">
+          <div class="field half">
+            <label>Import empty Summary fields <span class="info-icon" title="Whether to include events that have no summary/title.">ⓘ</span></label>
+            <select id="importEmptySummary">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+          <div class="field half">
+            <label>Import empty Description fields <span class="info-icon" title="Whether to include events that have no description.">ⓘ</span></label>
+            <select id="importEmptyDescription">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your Email</label>
+          <input type="email" id="clientEmail" placeholder="you@example.com" />
+          <span class="hint">We'll send you the new calendar link</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-cancel" onclick="resetForm()">Cancel</button>
+          <button type="submit" class="btn-proceed" id="submitBtn">Proceed</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success Card -->
+    <div class="card hidden" id="successCard">
+      <div class="success-icon">✅</div>
+      <h1>Your Filtered Calendar is Ready!</h1>
+      <p class="subtitle">Subscribe to this URL in your calendar app:</p>
+      <div class="url-box">
+        <input type="text" id="resultUrl" readonly />
+        <button type="button" class="btn-copy" onclick="copyUrl()">Copy</button>
+      </div>
+      <p class="hint" id="copyHint" style="display:none;">Copied to clipboard!</p>
+      <div class="instructions">
+        <h3>How to subscribe:</h3>
+        <ul>
+          <li><strong>Google Calendar:</strong> Settings → Add calendar → From URL → paste the link</li>
+          <li><strong>Apple Calendar:</strong> File → New Calendar Subscription → paste the link</li>
+          <li><strong>Outlook:</strong> Add calendar → Subscribe from web → paste the link</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-proceed" onclick="resetAll()">Create Another</button>
+      </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Deploying your filtered calendar...</p>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
