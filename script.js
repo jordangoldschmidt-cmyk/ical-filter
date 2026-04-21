@@ -18,7 +18,6 @@ form.addEventListener('submit', async (e) => {
   const ignoreDescription = document.getElementById('ignoreDescription').value.trim();
   const importEmptySummary = document.getElementById('importEmptySummary').value;
   const importEmptyDescription = document.getElementById('importEmptyDescription').value;
-  const clientEmail = document.getElementById('clientEmail').value.trim();
 
   if (!icalUrl) return;
 
@@ -37,8 +36,7 @@ form.addEventListener('submit', async (e) => {
         ignoreSummary,
         ignoreDescription,
         importEmptySummary,
-        importEmptyDescription,
-        clientEmail
+        importEmptyDescription
       })
     });
 

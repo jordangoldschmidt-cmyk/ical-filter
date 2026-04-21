@@ -30,41 +30,37 @@
         </div>
 
         <div class="field">
-          <label>Ignore phrases in Summary field <span class="info-icon" title="Events with these phrases in the summary/title will be filtered out. Comma-separated.">ⓘ</span></label>
-          <input type="text" id="ignoreSummary" placeholder="Not available, Blocked" />
+          <label>Ignore phrases in Summary field</label>
+          <input type="text" id="ignoreSummary" />
+          <span class="hint">Events with these phrases in the summary/title will be filtered out. Comma-separated.</span>
         </div>
 
         <div class="field">
-          <label>Ignore phrases in Description field <span class="info-icon" title="Events with these phrases in the description will be filtered out. Comma-separated.">ⓘ</span></label>
-          <input type="text" id="ignoreDescription" placeholder="Not available, Blocked" />
+          <label>Ignore phrases in Description field</label>
+          <input type="text" id="ignoreDescription" />
+          <span class="hint">Events with these phrases in the description will be filtered out. Comma-separated.</span>
         </div>
 
         <div class="field-row">
           <div class="field half">
-            <label>Import empty Summary fields <span class="info-icon" title="Whether to include events that have no summary/title.">ⓘ</span></label>
+            <label>Import empty Summary fields</label>
             <select id="importEmptySummary">
+              <option value="yes" selected>Yes</option>
               <option value="no">No</option>
-              <option value="yes">Yes</option>
             </select>
           </div>
           <div class="field half">
-            <label>Import empty Description fields <span class="info-icon" title="Whether to include events that have no description.">ⓘ</span></label>
+            <label>Import empty Description fields</label>
             <select id="importEmptyDescription">
+              <option value="yes" selected>Yes</option>
               <option value="no">No</option>
-              <option value="yes">Yes</option>
             </select>
           </div>
-        </div>
-
-        <div class="field">
-          <label>Your Email</label>
-          <input type="email" id="clientEmail" placeholder="you@example.com" />
-          <span class="hint">We'll send you the new calendar link</span>
         </div>
 
         <div class="actions">
           <button type="button" class="btn-cancel" onclick="resetForm()">Cancel</button>
-          <button type="submit" class="btn-proceed" id="submitBtn">Proceed</button>
+          <button type="submit" class="btn-proceed" id="submitBtn">Generate iCal</button>
         </div>
       </form>
     </div>
